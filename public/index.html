@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Organize sua produção, acompanhe movimentações e consulte o histórico da agricultura familiar, com recursos de acessibilidade.">
+<meta name="theme-color" content="#16382a">
+<meta name="color-scheme" content="light dark">
+<title>Raízes | Gestão simples da agricultura familiar</title>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('raizes_a11y_v2')||'{}'),h=document.documentElement,t=p.theme||'auto';
+if(t==='auto'){t=matchMedia('(prefers-contrast: more)').matches?'contrast':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+h.setAttribute('data-theme',t);if(p.size)h.style.fontSize=p.size+'%'}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#f5f2e9;--surface:#fff;--surface-2:#eef3ea;--ink:#1a2a20;--muted:#4a5950;
+  --line:#ddd8c8;--line-strong:#7f8f84;
+  --primary:#1f5137;--primary-ink:#fff;--primary-hover:#173f2b;
+  --brand:#16382a;--brand-ink:#eaf2ea;--brand-soft:rgba(255,255,255,.1);
+  --accent:#d39a2e;--accent-soft:#fbf1d9;--focus:#8a4f00;--danger:#a63d2a;
+  --c1:#2f6b49;--c2:#d39a2e;--c3:#b5532f;--c4:#4a86a0;
+  --shadow:0 1px 2px rgba(22,56,42,.06),0 8px 24px rgba(22,56,42,.07);
+  --radius:16px;--radius-sm:10px;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --nav-w:17rem;
+}
+[data-theme="dark"]{
+  --bg:#0e1812;--surface:#15231b;--surface-2:#1c2d23;--ink:#edf3ec;--muted:#b3c3b7;
+  --line:#2c4034;--line-strong:#6a8472;
+  --primary:#86d1a0;--primary-ink:#0b1a11;--primary-hover:#a0dfb6;
+  --brand:#0a120d;--brand-ink:#e3eee4;--brand-soft:rgba(255,255,255,.09);
+  --accent:#e3b14d;--accent-soft:#2a2514;--focus:#ffd36b;--danger:#ff9b86;
+  --c1:#6cc08b;--c2:#e3b14d;--c3:#e08a67;--c4:#78b7d1;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+}
+[data-theme="contrast"]{
+  --bg:#000;--surface:#000;--surface-2:#111;--ink:#fff;--muted:#f0f0f0;
+  --line:#fff;--line-strong:#fff;
+  --primary:#ffd400;--primary-ink:#000;--primary-hover:#fff04d;
+  --brand:#000;--brand-ink:#fff;--brand-soft:rgba(255,255,255,.18);
+  --accent:#ffd400;--accent-soft:#000;--focus:#00e5ff;--danger:#ff8a75;
+  --c1:#3df07a;--c2:#ffd400;--c3:#ff7a5c;--c4:#4fd5ff;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p{margin:0}
+h1,h2,.display{font-family:var(--font-display);letter-spacing:-.01em;line-height:1.15;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--primary)}
+.hidden{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ico{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.sidebar :focus-visible,.hero-art :focus-visible{--focus:#ffd36b}
+[data-theme="contrast"] .sidebar :focus-visible{--focus:#00e5ff}
+
+.skip-links{position:fixed;top:.5rem;left:.5rem;z-index:1000;display:flex;gap:.5rem}
+.skip-links a{padding:.7rem 1rem;background:var(--surface);color:var(--ink);border:2px solid var(--primary);border-radius:var(--radius-sm);font-weight:700;text-decoration:none;transform:translateY(-200%)}
+.skip-links a:focus{transform:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:2.9rem;padding:.65rem 1.15rem;border-radius:12px;font-weight:700;font-size:.97rem;line-height:1.2;text-decoration:none;border:2px solid transparent;transition:background-color .15s,border-color .15s,transform .15s,box-shadow .15s}
+.btn .ico{width:1.2em;height:1.2em}
+.btn-primary{background:var(--primary);color:var(--primary-ink);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-soft{background:var(--surface-2);color:var(--ink);border-color:transparent}
+.btn-soft:hover{border-color:var(--line-strong)}
+.btn-outline{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink)}
+.btn-danger{color:var(--danger);border-color:currentColor;background:var(--surface)}
+.btn-sm{min-height:2.5rem;padding:.4rem .8rem;font-size:.9rem}
+.btn-ghost-light{color:var(--brand-ink);border-color:rgba(255,255,255,.45)}
+.btn-ghost-light:hover{background:var(--brand-soft)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.link-btn{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:.5rem .25rem;min-height:2.75rem}
+
+.field{display:grid;gap:.45rem;margin:0 0 1.1rem}
+.field>label,.field>.lbl{font-weight:700;font-size:.95rem}
+.req{color:var(--danger)}
+.field input,.field select,.field textarea{width:100%;min-height:3.1rem;padding:.7rem .9rem;background:var(--surface);color:var(--ink);border:1.5px solid var(--line-strong);border-radius:12px;transition:border-color .15s,box-shadow .15s}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 1.25rem) 55%,calc(100% - .9rem) 55%;background-size:.4rem .4rem;background-repeat:no-repeat;padding-right:2.4rem}
+.field input:hover,.field select:hover{border-color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 22%,transparent);outline:3px solid var(--focus);outline-offset:1px}
+.field input::placeholder{color:var(--muted);opacity:.85}
+.help{font-size:.88rem;color:var(--muted)}
+.check{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;font-size:.95rem;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;accent-color:var(--primary)}
+.form-error{background:color-mix(in srgb,var(--danger) 12%,var(--surface));border:1.5px solid var(--danger);color:var(--ink);border-radius:12px;padding:.8rem 1rem;margin:0 0 1rem;font-weight:600}
+
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(24rem,.9fr)}
+.hero-art{position:relative;overflow:hidden;background:var(--brand);color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:2.2rem 2.6rem}
+.hero-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 40%}
+.hero-art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,30,20,.55) 0%,rgba(10,30,20,0) 28%,rgba(10,30,20,.25) 50%,rgba(10,30,20,.9) 100%)}
+.hero-art>*:not(img){position:relative;z-index:2}
+.brand{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--font-display);font-weight:700;font-size:1.65rem;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.brand-mark{width:2.6rem;height:2.6rem;border-radius:14px;background:var(--accent);color:#16382a;display:grid;place-items:center}
+.brand-mark .ico{width:1.5rem;height:1.5rem;stroke-width:2}
+[data-theme="contrast"] .brand-mark{background:var(--primary)}
+.hero-copy h2{font-size:clamp(2.1rem,4.2vw,3.6rem);line-height:1.04;max-width:14ch;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-copy p{margin-top:1rem;max-width:34rem;font-size:1.1rem;color:#f3f7f1;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero-points{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.hero-points li{padding:.4rem .85rem;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);font-size:.9rem;font-weight:600}
+.login-panel{display:flex;align-items:center;justify-content:center;padding:3rem 2rem;background:var(--surface)}
+.login-card{width:min(100%,27rem)}
+.login-card .brand{color:var(--primary);display:none}
+.login-card h1{font-size:clamp(1.9rem,3vw,2.5rem);margin:0 0 .6rem;color:var(--ink)}
+.login-card .sub{color:var(--muted);font-size:1.05rem;margin-bottom:1.8rem}
+.login-card .full{width:100%;margin-top:.4rem;min-height:3.2rem;font-size:1.02rem}
+.switch{margin-top:1.1rem;text-align:center;color:var(--muted);font-size:.95rem}
+.fine{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-w);background:var(--brand);color:var(--brand-ink);display:flex;flex-direction:column;padding:1.6rem 1.1rem;z-index:20;overflow-y:auto}
+[data-theme="contrast"] .sidebar{border-right:2px solid #fff}
+.sidebar .brand{margin:0 .6rem 2.2rem}
+.nav-label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.8;margin:0 .8rem .7rem}
+.nav{display:grid;gap:.35rem}
+.nav button{display:flex;align-items:center;gap:.85rem;min-height:3.1rem;padding:.6rem .9rem;border-radius:12px;color:var(--brand-ink);font-weight:600;font-size:1rem;text-align:left;border:2px solid transparent;transition:background-color .15s}
+.nav button:hover{background:var(--brand-soft)}
+.nav button[aria-current="page"]{background:#f3ead2;color:#16382a;font-weight:800}
+[data-theme="dark"] .nav button[aria-current="page"]{background:#d9eadf}
+[data-theme="contrast"] .nav button[aria-current="page"]{background:var(--primary);color:#000}
+.side-bottom{margin-top:auto;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.2)}
+.user-mini{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.avatar{width:2.7rem;height:2.7rem;border-radius:50%;background:var(--accent);color:#16382a;display:grid;place-items:center;font-weight:800;font-family:var(--font-display);font-size:1.15rem;flex:none}
+.user-mini strong{display:block;font-size:.97rem;line-height:1.25;overflow-wrap:anywhere}
+.user-mini small{display:block;opacity:.85;font-size:.85rem;overflow-wrap:anywhere}
+.logout{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.4rem .7rem;border-radius:10px;color:var(--brand-ink);font-weight:600;font-size:.95rem}
+.logout:hover{background:var(--brand-soft)}
+.main{margin-left:var(--nav-w);padding:2rem clamp(1.2rem,4vw,3.5rem) 6rem;max-width:calc(var(--nav-w) + 92rem)}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.eyebrow{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--primary)}
+[data-theme="light"] .eyebrow{color:#2c6a46}
+.topbar h1{font-size:clamp(1.9rem,3vw,2.6rem);margin-top:.25rem}
+.topbar h1:focus{outline:none}
+.top-actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.only-mobile{display:none!important}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem}
+[data-theme="contrast"] .card{border:2px solid #fff}
+.grid{display:grid;gap:1.1rem}
+.page{display:none}
+.page.active{display:block;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.welcome{position:relative;overflow:hidden;border-radius:calc(var(--radius) + 6px);background:var(--brand);color:var(--brand-ink);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:15.5rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+[data-theme="contrast"] .welcome{border:2px solid #fff}
+.welcome-copy{padding:2.2rem 2.4rem;display:flex;flex-direction:column;justify-content:center;gap:.9rem;position:relative;z-index:2}
+.welcome h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}
+.welcome p{color:#dbe8dc;max-width:30rem;font-size:1.05rem}
+[data-theme="contrast"] .welcome p{color:#fff}
+.welcome .btn-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.welcome .btn-primary{background:#f3ead2;color:#16382a}
+.welcome .btn-primary:hover{background:#fff}
+[data-theme="contrast"] .welcome .btn-primary{background:var(--primary);color:#000}
+.welcome-art{position:relative;min-height:12rem}
+.welcome-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.welcome-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--brand) 0%,rgba(22,56,42,0) 38%)}
+[data-theme="dark"] .welcome-art::after{background:linear-gradient(90deg,var(--brand) 0%,rgba(10,18,13,0) 38%)}
+[data-theme="contrast"] .welcome-art::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,0) 30%)}
+
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:1.1rem}
+.metric{display:flex;flex-direction:column;gap:.2rem;padding:1.3rem}
+.metric-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.7rem}
+.metric-icon{width:2.6rem;height:2.6rem;border-radius:12px;background:var(--surface-2);color:var(--primary);display:grid;place-items:center;flex:none}
+[data-theme="light"] .metric-icon{color:#2c6a46}
+.metric-label{font-weight:700;font-size:.95rem;line-height:1.25}
+.metric-value{font-family:var(--font-display);font-weight:700;font-size:clamp(1.55rem,2.2vw,2.15rem);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.metric-help{font-size:.88rem;color:var(--muted)}
+.metric.highlight{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.metric.highlight .metric-icon{background:rgba(255,255,255,.18);color:inherit}
+[data-theme="dark"] .metric.highlight .metric-icon{background:rgba(0,0,0,.15)}
+[data-theme="contrast"] .metric.highlight .metric-icon{background:rgba(0,0,0,.12)}
+.metric.highlight .metric-help{color:inherit;opacity:.9}
+
+.compare{display:grid;gap:1rem;margin-bottom:.4rem}
+.compare h3{font-size:1.15rem;font-family:var(--font-display)}
+.compare-row{display:grid;grid-template-columns:minmax(0,13rem) 1fr minmax(0,9rem);align-items:center;gap:1rem}
+.compare-row .name{font-weight:700;line-height:1.3}
+.compare-row .name small{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
+.compare-row .amount{font-family:var(--font-display);font-size:1.4rem;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.track{height:1.1rem;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+[data-theme="contrast"] .track{border:2px solid #fff;background:#000}
+.track>span{display:block;height:100%;border-radius:999px;background:var(--c1);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.track>span.market{background:var(--c2)}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2.4rem 0 1rem}
+.section-head h2{font-size:clamp(1.4rem,2vw,1.8rem)}
+.section-head p{color:var(--muted);margin-top:.25rem}
+.page>.section-head:first-child{margin-top:0}
+.actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.periods{display:inline-flex;background:var(--surface-2);border-radius:14px;padding:.25rem;gap:.15rem;border:1px solid var(--line)}
+.periods button{min-height:2.6rem;padding:.4rem .95rem;border-radius:10px;font-weight:700;font-size:.92rem;color:var(--muted);border:2px solid transparent}
+.periods button:hover{color:var(--ink)}
+.periods button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14);border-color:var(--primary)}
+[data-theme="contrast"] .periods button[aria-pressed="true"]{background:var(--primary);color:#000}
+
+.analytics{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.chart-card h3{font-size:1.15rem;font-family:var(--font-display)}
+.chart-card .help{margin-top:.2rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:1rem 0 .4rem;font-size:.9rem}
+.legend span,.legend-list span{display:flex;align-items:center;gap:.5rem}
+.sw{width:.85rem;height:.85rem;border-radius:4px;flex:none}
+.s0{background:var(--c1)}.s1{background:var(--c2)}.s2{background:var(--c3)}.s3{background:var(--c4)}
+.chart{display:block;width:100%;height:auto;max-height:17rem}
+.chart text{fill:var(--ink);font-family:var(--font-body)}
+.chart .grid-line{stroke:var(--line)}
+.chart .base{stroke:var(--line-strong)}
+.bar0{fill:var(--c1)}.bar1{fill:var(--c2)}.bar2{fill:var(--c3)}.bar3{fill:var(--c4)}
+.donut-wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.4rem;padding:1rem 0 .4rem}
+.donut{width:11rem;height:11rem;flex:none}
+.donut circle{fill:none;stroke-width:6}
+.donut .bg{stroke:var(--surface-2)}
+.donut .seg0{stroke:var(--c1)}.donut .seg1{stroke:var(--c2)}.donut .seg2{stroke:var(--c3)}.donut .seg3{stroke:var(--c4)}
+.donut text{fill:var(--ink);text-anchor:middle;font-family:var(--font-display)}
+.legend-list{display:grid;gap:.7rem;font-size:.95rem;min-width:11rem}
+.legend-list b{margin-left:auto;padding-left:1rem;font-variant-numeric:tabular-nums}
+
+.table-wrap{overflow-x:auto;padding:.4rem 1rem 1rem}
+.table-wrap:focus-visible{outline-offset:-3px}
+.table{width:100%;border-collapse:collapse;min-width:40rem}
+.table th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:1rem .75rem .7rem;border-bottom:2px solid var(--line);white-space:nowrap}
+.table td{padding:.9rem .75rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.table tbody tr:last-child td{border-bottom:0}
+.table tbody tr:hover td{background:color-mix(in srgb,var(--surface-2) 70%,transparent)}
+.table td.num,.table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .7rem;border-radius:999px;font-size:.85rem;font-weight:700;border:1.5px solid currentColor;background:var(--surface)}
+.pill::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:currentColor}
+.pill.venda{color:var(--c1)}.pill.troca{color:#8b5f0a}.pill.doacao{color:var(--c3)}.pill.autoconsumo{color:#2f6f89}
+[data-theme="dark"] .pill.troca,[data-theme="dark"] .pill.autoconsumo,[data-theme="contrast"] .pill.troca,[data-theme="contrast"] .pill.autoconsumo{color:inherit}
+[data-theme="dark"] .pill.troca{color:var(--c2)}[data-theme="dark"] .pill.autoconsumo{color:var(--c4)}
+[data-theme="contrast"] .pill.troca{color:var(--c2)}[data-theme="contrast"] .pill.autoconsumo{color:var(--c4)}
+.table .btn .ico{display:none}
+.empty{text-align:center;color:var(--muted);padding:2.6rem 1rem}
+.empty .ico{width:2.6rem;height:2.6rem;margin:0 auto .6rem;display:block;opacity:.6}
+
+.prod-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+.form-grid .wide{grid-column:1/-1}
+.form-actions{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.6rem}
+.notice{display:flex;gap:.7rem;padding:1rem 1.1rem;border-radius:12px;background:var(--surface-2);border-left:5px solid var(--primary);margin:.2rem 0 1.1rem}
+.tips h3{font-family:var(--font-display);font-size:1.25rem;margin-bottom:.8rem}
+.tips ul{margin:0;padding:0;list-style:none;display:grid;gap:.9rem}
+.tips li{display:flex;gap:.7rem}
+.tips li .ico{color:var(--primary);margin-top:.2rem}
+[data-theme="light"] .tips li .ico{color:#2c6a46}
+.edit-banner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:.8rem 1rem;margin-bottom:1.1rem;font-weight:600}
+.history-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:end;margin-bottom:.8rem}
+.history-filters .field{margin:0}
+
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:.9rem 1.3rem;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(92vw,32rem);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[data-theme="contrast"] .toast{border:2px solid #fff}
+dialog{color:var(--ink);background:var(--surface)}
+dialog::backdrop{background:rgba(8,20,13,.6);backdrop-filter:blur(2px)}
+.confirm{border:0;border-radius:var(--radius);padding:1.6rem;width:min(92vw,26rem);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+[data-theme="contrast"] .confirm{border:2px solid #fff}
+.confirm h2{font-size:1.4rem;margin-bottom:.5rem}
+.confirm p{color:var(--muted);margin-bottom:1.3rem}
+.confirm .actions{justify-content:flex-end}
+
+.a11y-fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:90;display:inline-flex;align-items:center;gap:.6rem;min-height:3.4rem;padding:.6rem 1.1rem .6rem .9rem;border-radius:999px;background:var(--primary);color:var(--primary-ink);font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.28);border:3px solid var(--surface)}
+.a11y-fab:hover{background:var(--primary-hover)}
+.a11y-fab .ico{width:1.7rem;height:1.7rem}
+[data-theme="contrast"] .a11y-fab{border-color:#000;outline:2px solid #fff}
+.drawer{margin:0 0 0 auto;padding:0;border:0;height:100dvh;max-height:none;width:min(27rem,100vw);box-shadow:-12px 0 40px rgba(0,0,0,.3);overflow:hidden}
+[data-theme="contrast"] .drawer{border-left:3px solid #fff}
+.drawer[open]{display:flex;flex-direction:column;animation:slide .25s ease both}
+@keyframes slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line);background:var(--surface)}
+.drawer-head h2{font-size:1.45rem}
+.icon-btn{width:2.9rem;height:2.9rem;border-radius:12px;display:grid;place-items:center;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.icon-btn:hover{border-color:var(--ink)}
+.drawer-body{flex:1;overflow-y:auto;padding:.4rem 1.4rem 1.4rem}
+.drawer-foot{padding:1rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.5rem}
+.a-group{border:0;padding:0;margin:1.2rem 0 0;min-width:0}
+.a-group legend{font-weight:800;font-size:1rem;padding:0;margin-bottom:.2rem}
+.a-group>.help{margin-bottom:.6rem}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.4rem,1fr));gap:.5rem}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:3rem;padding:.4rem .5rem;border:2px solid var(--line-strong);border-radius:12px;font-weight:700;font-size:.92rem;line-height:1.2;background:var(--surface)}
+.seg input:checked+span{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.seg input:checked+span::before{content:"✓";margin-right:.35rem;font-weight:900}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.seg input:hover+span{border-color:var(--ink)}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg.sizes span{font-family:var(--font-display)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.2rem;padding:.55rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.switch-row:last-child{border-bottom:0}
+.switch-row .t{font-weight:600;line-height:1.3}
+.switch-row .t small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.switch-row input{position:absolute;opacity:0;width:1px;height:1px}
+.tg{position:relative;flex:none;width:3.2rem;height:1.8rem;border-radius:999px;background:var(--line-strong);border:2px solid var(--line-strong);transition:background-color .2s}
+.tg::after{content:"";position:absolute;top:.15rem;left:.15rem;width:1.2rem;height:1.2rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .2s}
+.switch-row input:checked+.tg{background:var(--primary);border-color:var(--primary)}
+.switch-row input:checked+.tg::after{transform:translateX(1.4rem);background:var(--primary-ink)}
+[data-theme="contrast"] .tg{background:#000;border-color:#fff}
+[data-theme="contrast"] .switch-row input:checked+.tg{background:var(--primary)}
+.switch-row input:focus-visible+.tg{outline:3px solid var(--focus);outline-offset:3px}
+.voice-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.voice-row .btn:first-child{grid-column:1/-1}
+.speaking-status{min-height:1.4rem;font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.kbd{display:inline-block;padding:.05rem .4rem;border:1.5px solid var(--line-strong);border-radius:6px;font-size:.82rem;font-weight:700;background:var(--surface-2)}
+
+#ruler{position:fixed;left:0;right:0;top:40%;height:3.4rem;z-index:80;pointer-events:none;background:rgba(255,226,120,.22);border-top:3px solid #c88a00;border-bottom:3px solid #c88a00;box-shadow:0 0 0 200vmax rgba(0,0,0,.28)}
+[data-theme="dark"] #ruler,[data-theme="contrast"] #ruler{background:rgba(255,226,120,.12);border-color:#ffd400}
+html.pref-font{--font-body:Verdana,"Trebuchet MS",Tahoma,sans-serif;--font-display:Verdana,"Trebuchet MS",Tahoma,sans-serif}
+html.pref-font body{letter-spacing:.025em}
+html.pref-spacing body{line-height:1.95;letter-spacing:.05em;word-spacing:.16em}
+html.pref-spacing p,html.pref-spacing li{margin-bottom:.3em}
+html.pref-links a,html.pref-links .link-btn,html.pref-links .btn,html.pref-links .nav button{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
+html.pref-links .btn,html.pref-links .nav button,html.pref-links .periods button{outline:2px dashed var(--ink);outline-offset:-5px}
+html.pref-gray body{filter:grayscale(1)}
+html.pref-cursor,html.pref-cursor body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 10-6.5 1.5L9 20z' fill='%23000' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2,auto}
+html.pref-cursor a,html.pref-cursor button,html.pref-cursor label,html.pref-cursor select,html.pref-cursor summary,html.pref-cursor input[type=radio],html.pref-cursor input[type=checkbox]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 10-6.5 1.5L9 20z' fill='%23ffd400' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2,pointer}
+html.pref-motion *,html.pref-motion *::before,html.pref-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:1180px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .analytics,.prod-layout{grid-template-columns:1fr}
+  .compare-row{grid-template-columns:1fr auto}
+  .compare-row .track{grid-column:1/-1;order:3}
+}
+@media(max-width:960px){
+  :root{--nav-w:0rem}
+  .login{grid-template-columns:1fr}
+  .hero-art{min-height:22rem;padding:1.4rem 1.4rem 1.8rem}
+  .login-panel{padding:2rem 1.3rem 5rem}
+  .welcome{grid-template-columns:1fr}
+  .welcome-art{min-height:11rem;order:-1}
+  .welcome-art::after{background:linear-gradient(0deg,var(--brand) 0%,rgba(22,56,42,0) 50%)}
+  .sidebar{inset:auto 0 0 0;width:100%;flex-direction:row;align-items:stretch;padding:.4rem .5rem calc(.4rem + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.2);overflow:visible}
+  .sidebar .brand,.nav-label,.side-bottom{display:none}
+  .sidebar>div{width:100%}
+  .nav{grid-template-columns:repeat(4,1fr);gap:.2rem}
+  .nav button{flex-direction:column;justify-content:center;gap:.15rem;min-height:3.6rem;padding:.35rem .2rem;font-size:.74rem;text-align:center;line-height:1.15}
+  .main{margin-left:0;padding:1.2rem 1rem 9.5rem}
+  .only-mobile{display:inline-flex!important}
+  .a11y-fab{bottom:5.6rem;right:.8rem}
+}
+@media(max-width:640px){
+  .metrics{gap:.7rem}
+  .metric{padding:1rem}
+  .metric-icon{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .history-filters{grid-template-columns:1fr}
+  .form-actions{flex-direction:column-reverse}
+  .form-actions .btn{width:100%}
+  .welcome-copy{padding:1.4rem 1.3rem 1.6rem}
+  .periods{width:100%}.periods button{flex:1;padding-inline:.3rem}
+  .top-actions{width:100%}.top-actions .btn{flex:1}
+  .a11y-fab span.t{display:none}.a11y-fab{padding:.6rem;min-height:3.4rem;width:3.4rem;justify-content:center}
+}
+@media(max-width:420px){.metrics{grid-template-columns:1fr}}
+@media print{.sidebar,.a11y-fab,.skip-links,.top-actions,#ruler{display:none!important}.main{margin:0;padding:0}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-6.5 9-8"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/><path d="M12 14.5C12 11 9.5 9 5 9c0 3.5 2.5 5.5 7 5.5Z"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 9.5h16l-1.6 9.5H5.6Z"/><path d="M8.5 9.5 12 4l3.5 5.5"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5Z"/><circle cx="8" cy="8.5" r="1.3"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.3" r="1.3"/><path d="M7 10.3l5 1.1 5-1.1M12 11.4v3.6M9.6 19l2.4-4 2.4 4"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9"/><path d="M15 8l4 4-4 4M19 12H9"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4.5h6V7M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.5 6.5 5h11L20 13.5V19H4Z"/><path d="M4 13.5h5l1 2h4l1-2h5"/></symbol>
+</defs>
+</svg>
+
+<div class="skip-links">
+  <a href="#mainContent" id="skipMain">Pular para o conteúdo</a>
+  <a href="#a11yOpen" id="skipA11y">Opções de acessibilidade</a>
+</div>
+
+<div class="login" id="login">
+  <div class="hero-art">
+    <img alt="Casal de agricultores sorrindo no meio de uma horta de couve, segurando uma caixa verde cheia de folhas recém-colhidas." src="img/hero.jpg" width="1024" height="680" fetchpriority="high">
+    <div class="brand" aria-hidden="true"><span class="brand-mark"><svg class="ico"><use href="#i-leaf"/></svg></span>Raízes</div>
+    <div class="hero-copy">
+      <h2>Da terra para a vida.</h2>
+      <p>Um caderno digital simples para quem cultiva: registre a colheita, compare com o preço de mercado e veja o valor do seu trabalho.</p>
+      <ul class="hero-points">
+        <li>Registro da produção</li><li>Vendas, trocas e doações</li><li>Funciona sem internet</li>
+      </ul>
+    </div>
+  </div>
+  <div class="login-panel">
+    <main class="login-card" id="loginMain">
+      <div class="brand"><span class="brand-mark"><svg class="ico"><use href="#i-leaf"/></svg></span>Raízes</div>
+      <h1 id="loginTitle">Bem-vindo à sua colheita.</h1>
+      <p class="sub" id="loginSub">Acompanhe o valor do que você produz e cuide da sua propriedade em um só lugar.</p>
+      <div class="form-error hidden" id="loginError" role="alert"></div>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="farmerName">Seu nome <span class="req" aria-hidden="true">*</span></label><input id="farmerName" autocomplete="name" placeholder="Como podemos te chamar?" required></div>
+        <div class="field" id="farmField"><label for="farmName">Nome da propriedade <span class="req" aria-hidden="true">*</span></label><input id="farmName" placeholder="Ex.: Sítio Boa Esperança" required></div>
+        <div class="field"><label for="password" id="passLabel">Crie uma senha <span class="req" aria-hidden="true">*</span></label><input id="password" type="password" minlength="4" autocomplete="current-password" placeholder="Mínimo de 4 caracteres" required aria-describedby="passHelp"><span class="help" id="passHelp">Use pelo menos 4 caracteres.</span></div>
+        <label class="check"><input type="checkbox" id="showPass"> Mostrar senha</label>
+        <button class="btn btn-primary full" id="loginBtn" type="submit">Entrar / criar minha conta <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="switch" id="loginSwitch"></div>
+      <p class="fine">Seus registros ficam salvos no banco de dados do servidor desta instalação. Use "Fazer backup" no Histórico para guardar uma cópia.</p>
+    </main>
+  </div>
+</div>
+
+<div class="app hidden" id="app">
+  <aside class="sidebar">
+    <a class="brand" href="#" onclick="return false" tabindex="-1" aria-hidden="true"><span class="brand-mark"><svg class="ico"><use href="#i-leaf"/></svg></span>Raízes</a>
+    <div>
+      <div class="nav-label" id="navLabel">Menu principal</div>
+      <nav class="nav" aria-label="Navegação principal">
+        <button type="button" data-page="dashboard" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Visão geral</span></button>
+        <button type="button" data-page="production"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg><span>Minha produção</span></button>
+        <button type="button" data-page="movements"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span>Movimentações</span></button>
+        <button type="button" data-page="history"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>Histórico</span></button>
+      </nav>
+    </div>
+    <div class="side-bottom">
+      <div class="user-mini"><div class="avatar" id="avatar" aria-hidden="true">A</div><div><strong id="sideName">Agricultor</strong><small id="sideFarm">Minha propriedade</small></div></div>
+      <button class="logout" id="logout" type="button"><svg class="ico" aria-hidden="true"><use href="#i-logout"/></svg>Sair da conta</button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent" tabindex="-1">
+    <header class="topbar">
+      <div><div class="eyebrow" id="today"></div><h1 id="pageTitle" tabindex="-1">Visão geral</h1></div>
+      <div class="top-actions">
+        <button class="btn btn-outline only-mobile" id="logoutMobile" type="button"><svg class="ico" aria-hidden="true"><use href="#i-logout"/></svg>Sair</button>
+        <button class="btn btn-primary" id="quickAdd" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Registrar produção</button>
+      </div>
+    </header>
+
+        <section class="page active" id="dashboard" aria-labelledby="pageTitle">
+      <div class="welcome">
+        <div class="welcome-copy">
+          <h2 id="welcomeTitle">Bom dia!</h2>
+          <p>Veja o valor da sua produção e tudo o que acontece na sua propriedade, de forma simples e clara.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-goto="production"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Nova colheita</button>
+            <button class="btn btn-ghost-light" type="button" data-goto="history">Ver histórico</button>
+          </div>
+        </div>
+        <div class="welcome-art"><img src="img/banner.jpg" alt="Grupo de pessoas em uma horta comunitária separando tomates, verduras, cebolinha e flores colhidas sobre a grama." width="736" height="981" loading="lazy"></div>
+      </div>
+
+      <div class="grid metrics" role="list" aria-label="Indicadores da produção">
+        <div class="card metric" role="listitem"><div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg class="ico"><use href="#i-basket"/></svg></span><span class="metric-label">Produção registrada</span></div><div class="metric-value" id="mKg">0 kg</div><div class="metric-help">Quantidade produzida</div></div>
+        <div class="card metric" role="listitem"><div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg class="ico"><use href="#i-tag"/></svg></span><span class="metric-label">Valor no mercado</span></div><div class="metric-value" id="mMarket">R$ 0,00</div><div class="metric-help">Quanto custaria comprar</div></div>
+        <div class="card metric" role="listitem"><div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg class="ico"><use href="#i-wallet"/></svg></span><span class="metric-label">Gasto para produzir</span></div><div class="metric-value" id="mCost">R$ 0,00</div><div class="metric-help">Custos informados por você</div></div>
+        <div class="card metric highlight" role="listitem"><div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg class="ico"><use href="#i-trend"/></svg></span><span class="metric-label">Economia gerada</span></div><div class="metric-value" id="mSaved">R$ 0,00</div><div class="metric-help">Mercado menos custo da produção</div></div>
+      </div>
+
+      <div class="card compare">
+        <h3>Quanto você gastou × quanto custaria no mercado</h3>
+        <div class="compare-row"><div class="name">Gasto para produzir<small>Soma dos seus custos</small></div><div class="track" aria-hidden="true"><span id="barOwn" style="width:0%"></span></div><div class="amount" id="ownValue">R$ 0,00</div></div>
+        <div class="compare-row"><div class="name">Preço no mercado<small>Quantidade × preço de referência</small></div><div class="track" aria-hidden="true"><span class="market" id="barMarket" style="width:0%"></span></div><div class="amount" id="marketValue">R$ 0,00</div></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Movimentações da propriedade</h2><p>Entenda como sua produção está sendo aproveitada.</p></div>
+        <div class="periods" id="periods" role="group" aria-label="Período">
+          <button type="button" data-period="week" aria-pressed="false">Semana</button><button type="button" data-period="half" aria-pressed="false">15 dias</button><button type="button" data-period="month" aria-pressed="true">Mês</button><button type="button" data-period="all" aria-pressed="false">Tudo</button>
+        </div>
+      </div>
+      <div class="grid analytics">
+        <div class="card chart-card">
+          <h3>Resumo das movimentações</h3>
+          <p class="help">Em reais (R$): vendas pelo valor recebido; demais destinos pelo valor de mercado.</p>
+          <div class="legend" aria-hidden="true"><span><i class="sw s0"></i>Venda</span><span><i class="sw s1"></i>Troca</span><span><i class="sw s2"></i>Doação</span><span><i class="sw s3"></i>Autoconsumo</span></div>
+          <svg class="chart" id="barChart" viewBox="0 0 600 220" role="img" aria-labelledby="barChartSummary"></svg>
+          <p class="sr-only" id="barChartSummary"></p>
+        </div>
+        <div class="card chart-card">
+          <h3>Destino da produção</h3>
+          <p class="help">Distribuição por quantidade (kg).</p>
+          <div class="donut-wrap">
+            <svg class="donut" id="donut" viewBox="0 0 42 42" role="img" aria-labelledby="donutSummary"><circle class="bg" cx="21" cy="21" r="15.9155"/><g id="donutSegs" transform="rotate(-90 21 21)"></g><text x="21" y="21.5" font-size="6.4" font-weight="700" id="donutTotal">0</text><text x="21" y="27" font-size="2.9" id="donutUnit">kg registrados</text></svg>
+            <div class="legend-list" id="donutLegend"></div>
+          </div>
+          <p class="sr-only" id="donutSummary"></p>
+        </div>
+      </div>
+
+      <div class="section-head"><div><h2>Últimos registros</h2><p>Os lançamentos mais recentes da sua propriedade.</p></div><button class="btn btn-soft" data-goto="history" type="button">Ver histórico completo <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <div class="card" style="padding:0">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Últimos registros (role para ver mais)">
+          <table class="table"><caption class="sr-only">Registros mais recentes da produção</caption><thead><tr><th scope="col">Alimento</th><th scope="col" class="num">Quantidade</th><th scope="col" class="num">Custo</th><th scope="col">Destino</th><th scope="col">Data</th></tr></thead><tbody id="recentRows"></tbody></table>
+        </div>
+        <div class="empty" id="recentEmpty"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Ainda não há registros. Comece cadastrando sua produção.</div>
+      </div>
+    </section>
+
+        <section class="page" id="production" aria-labelledby="pageTitle">
+      <div class="section-head"><div><h2 id="formTitle">Registrar produção</h2><p>Informe o que foi colhido e quanto custou produzir. Campos com <span class="req" aria-hidden="true">*</span><span class="sr-only">asterisco</span> são obrigatórios.</p></div></div>
+      <div class="prod-layout">
+        <div class="card form-card">
+          <div class="edit-banner hidden" id="editBanner"><span>Você está editando um registro existente.</span><button class="btn btn-outline btn-sm" id="cancelEdit" type="button">Cancelar edição</button></div>
+          <form id="recordForm">
+            <div class="form-grid">
+              <div class="field"><label for="food">Alimento produzido <span class="req" aria-hidden="true">*</span></label><input id="food" placeholder="Ex.: Tomate" required autocomplete="off"></div>
+              <div class="field"><label for="qty">Quantidade produzida (kg) <span class="req" aria-hidden="true">*</span></label><input id="qty" type="number" inputmode="decimal" min=".01" step=".01" placeholder="Ex.: 10" required></div>
+              <div class="field"><label for="cost">Quanto você gastou para produzir? (R$) <span class="req" aria-hidden="true">*</span></label><input id="cost" type="number" inputmode="decimal" min="0" step=".01" placeholder="Ex.: 18,00" required></div>
+              <div class="field"><label for="price">Preço de referência por kg (R$) <span class="req" aria-hidden="true">*</span></label><input id="price" type="number" inputmode="decimal" min="0" step=".01" placeholder="Ex.: 5,00" required></div>
+              <div class="field"><label for="prodDate">Data da produção <span class="req" aria-hidden="true">*</span></label><input id="prodDate" type="date" required></div>
+              <div class="field"><label for="destination">Destino principal</label><select id="destination"><option value="Autoconsumo">Autoconsumo</option><option value="Venda">Venda</option><option value="Troca">Troca</option><option value="Doação">Doação</option></select></div>
+              <div class="field"><label for="received">Valor recebido, se houve venda (R$)</label><input id="received" type="number" inputmode="decimal" min="0" step=".01" placeholder="Ex.: 50,00"></div>
+              <div class="field"><label for="notes">Observação (opcional)</label><input id="notes" placeholder="Ex.: feira de sábado, horta do fundo..."></div>
+            </div>
+            <div class="notice" id="calcWrap"><svg class="ico" aria-hidden="true" style="margin-top:.2rem"><use href="#i-info"/></svg><div id="calcPreview" role="status" aria-live="polite">Preencha quantidade e preço de mercado para visualizar a comparação.</div></div>
+            <div class="form-actions"><button class="btn btn-outline" type="reset">Limpar</button><button class="btn btn-primary" id="saveRecordBtn" type="submit">Salvar registro</button></div>
+          </form>
+        </div>
+        <aside class="card tips" aria-labelledby="tipsTitle">
+          <h3 id="tipsTitle">Como preencher</h3>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg><div><strong>Custo total</strong><br><span class="help">Some sementes, mudas, água, adubo, transporte e outros gastos.</span></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><div><strong>Preço de referência</strong><br><span class="help">Quanto custaria 1 kg no mercado. Você pode atualizar quando quiser.</span></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><div><strong>Destino</strong><br><span class="help">Consumo da família, venda, troca ou doação. O valor recebido é para vendas.</span></div></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+        <section class="page" id="movements" aria-labelledby="pageTitle">
+      <div class="section-head"><div><h2>Movimentações</h2><p>Veja como os alimentos da sua propriedade foram utilizados.</p></div><button class="btn btn-primary" data-goto="production" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Novo registro</button></div>
+      <div class="grid metrics" id="movementMetrics" role="list" aria-label="Totais por destino"></div>
+      <div class="card" style="padding:0">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Movimentações (role para ver mais)">
+          <table class="table"><caption class="sr-only">Movimentações da produção</caption><thead><tr><th scope="col">Alimento</th><th scope="col" class="num">Quantidade</th><th scope="col">Destino</th><th scope="col" class="num">Valor recebido</th><th scope="col">Data</th></tr></thead><tbody id="movementRows"></tbody></table>
+        </div>
+        <div class="empty" id="movementEmpty"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Nenhuma movimentação cadastrada ainda.</div>
+      </div>
+    </section>
+
+        <section class="page" id="history" aria-labelledby="pageTitle">
+      <div class="section-head"><div><h2>Histórico da produção</h2><p>Todos os registros feitos nesta propriedade.</p></div>
+        <div class="actions"><button class="btn btn-outline" id="exportJson" type="button"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Fazer backup</button><button class="btn btn-outline" id="exportCsv" type="button"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Exportar CSV</button><button class="btn btn-primary" data-goto="production" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Novo registro</button></div></div>
+      <div class="history-filters card" role="search" aria-label="Filtros do histórico">
+        <div class="field"><label for="historySearch">Pesquisar alimento</label><input id="historySearch" type="search" placeholder="Digite o nome do alimento"></div>
+        <div class="field"><label for="historyDestination">Filtrar por destino</label><select id="historyDestination"><option value="">Todos os destinos</option><option>Venda</option><option>Troca</option><option>Doação</option><option>Autoconsumo</option></select></div>
+        <button class="btn btn-outline" id="clearHistoryFilters" type="button" style="margin-bottom:0">Limpar filtros</button>
+      </div>
+      <p class="help" id="historyCount" aria-live="polite" style="margin:.2rem 0 .8rem"></p>
+      <div class="card" style="padding:0">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Histórico completo (role para ver mais)">
+          <table class="table"><caption class="sr-only">Histórico completo de registros da produção</caption><thead><tr><th scope="col">Alimento</th><th scope="col" class="num">Quantidade</th><th scope="col" class="num">Custo</th><th scope="col" class="num">Preço/kg</th><th scope="col" class="num">Valor mercado</th><th scope="col">Destino</th><th scope="col">Data</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead><tbody id="historyRows"></tbody></table>
+        </div>
+        <div class="empty" id="historyEmpty"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Seu histórico aparecerá aqui depois do primeiro registro.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button class="a11y-fab" id="a11yOpen" type="button" aria-haspopup="dialog" aria-label="Abrir opções de acessibilidade" title="Acessibilidade (Alt + A)"><svg class="ico" aria-hidden="true"><use href="#i-access"/></svg><span class="t" aria-hidden="true">Acessibilidade</span></button>
+
+<dialog class="drawer" id="a11yDlg" aria-labelledby="a11yTitle">
+  <div class="drawer-head"><h2 id="a11yTitle">Acessibilidade</h2><button class="icon-btn" id="a11yClose" type="button" aria-label="Fechar opções de acessibilidade"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="drawer-body">
+    <p class="help" style="margin-top:.9rem">Suas escolhas ficam salvas neste aparelho. Atalho para abrir: <span class="kbd">Alt</span> + <span class="kbd">A</span>.</p>
+
+    <fieldset class="a-group"><legend>Tamanho do texto</legend>
+      <div class="seg sizes">
+        <label><input type="radio" name="size" value="100"><span style="font-size:1rem">A</span></label>
+        <label><input type="radio" name="size" value="118"><span style="font-size:1.2rem">A+</span></label>
+        <label><input type="radio" name="size" value="136"><span style="font-size:1.4rem">A++</span></label>
+        <label><input type="radio" name="size" value="160"><span style="font-size:1.6rem">A+++</span></label>
+      </div>
+      <p class="sr-only">Opções: normal, grande, muito grande e máximo.</p>
+    </fieldset>
+
+    <fieldset class="a-group"><legend>Cores e contraste</legend>
+      <div class="seg two">
+        <label><input type="radio" name="theme" value="auto"><span>Automático</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Claro</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Escuro</span></label>
+        <label><input type="radio" name="theme" value="contrast"><span>Alto contraste</span></label>
+      </div>
+      <div style="margin-top:.5rem"><label class="switch-row"><span class="t">Tons de cinza<small>Remove as cores, útil para sensibilidade visual.</small></span><input type="checkbox" data-pref="gray"><span class="tg" aria-hidden="true"></span></label></div>
+    </fieldset>
+
+    <fieldset class="a-group"><legend>Leitura</legend>
+      <label class="switch-row"><span class="t">Fonte de leitura facilitada<small>Letras mais abertas e espaçadas (ajuda na dislexia).</small></span><input type="checkbox" data-pref="font"><span class="tg" aria-hidden="true"></span></label>
+      <label class="switch-row"><span class="t">Espaçamento maior<small>Mais espaço entre linhas, letras e palavras.</small></span><input type="checkbox" data-pref="spacing"><span class="tg" aria-hidden="true"></span></label>
+      <label class="switch-row"><span class="t">Destacar links e botões<small>Sublinha e contorna o que é clicável.</small></span><input type="checkbox" data-pref="links"><span class="tg" aria-hidden="true"></span></label>
+      <label class="switch-row"><span class="t">Régua de leitura<small>Faixa que acompanha o mouse ou o teclado.</small></span><input type="checkbox" data-pref="ruler"><span class="tg" aria-hidden="true"></span></label>
+    </fieldset>
+
+    <fieldset class="a-group"><legend>Mouse e movimento</legend>
+      <label class="switch-row"><span class="t">Cursor grande<small>Ponteiro do mouse ampliado e com alto contraste.</small></span><input type="checkbox" data-pref="cursor"><span class="tg" aria-hidden="true"></span></label>
+      <label class="switch-row"><span class="t">Reduzir animações<small>Desliga transições e movimentos da tela.</small></span><input type="checkbox" data-pref="motion"><span class="tg" aria-hidden="true"></span></label>
+    </fieldset>
+
+    <fieldset class="a-group" id="voiceGroup"><legend>Leitura em voz alta</legend>
+      <p class="help">Ouça o conteúdo da página ou apenas um trecho que você selecionar.</p>
+      <div class="voice-row">
+        <button class="btn btn-primary" id="readPage" type="button"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg>Ler esta página</button>
+        <button class="btn btn-outline" id="readSel" type="button">Ler seleção</button>
+        <button class="btn btn-outline" id="readStop" type="button"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>Parar</button>
+      </div>
+      <div class="speaking-status" id="speakStatus" role="status" aria-live="polite"></div>
+    </fieldset>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-outline" id="a11yReset" type="button">Restaurar padrões</button>
+    <button class="btn btn-primary" id="a11yDone" type="button">Concluir</button>
+  </div>
+</dialog>
+
+<dialog class="confirm" id="confirmDlg" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+  <h2 id="confirmTitle">Excluir registro?</h2>
+  <p id="confirmMsg">Esta ação não pode ser desfeita.</p>
+  <div class="actions"><button class="btn btn-outline" id="confirmNo" type="button">Cancelar</button><button class="btn btn-danger" id="confirmYes" type="button">Sim, excluir</button></div>
+</dialog>
+
+<div id="ruler" class="hidden" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—';
+const kgFmt=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:2});
+const storageKey='raizes_agricultura_v1', a11yKey='raizes_a11y_v2';
+const TYPES=['Venda','Troca','Doação','Autoconsumo'];
+let records=[],profile={},period='month',loginMode='register',editingId=null,toastTimer;
+
+async function api(method,url,body){
+  const opt={method,credentials:'same-origin',headers:{}};
+  if(body!==undefined){opt.headers['Content-Type']='application/json';opt.body=JSON.stringify(body)}
+  let r;try{r=await fetch(url,opt)}catch(e){const err=new Error('Não foi possível falar com o servidor. Abra o sistema pelo endereço http://localhost:8000 (veja o LEIA-ME).');err.status=0;throw err}
+  let d=null;try{d=await r.json()}catch(e){}
+  if(!r.ok){const err=new Error((d&&d.error)||'Erro inesperado no servidor.');err.status=r.status;throw err}
+  return d;
+}
+async function loadRecords(){records=(await api('GET','/api/records')).records||[]}
+function handleApiError(err){
+  if(err.status===401){records=[];profile={};showLogin();setLoginMode('login');showLoginError('Sua sessão expirou. Entre novamente.')}
+  else toast(err.message)
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function total(arr,fn){return arr.reduce((s,r)=>s+fn(r),0)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+function slug(d){return d.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function badge(d){return '<span class="pill '+slug(d)+'">'+esc(d)+'</span>'}
+
+function showLoginError(msg){const e=$('loginError');if(!msg){e.classList.add('hidden');e.textContent='';return}e.textContent=msg;e.classList.remove('hidden')}
+function showLogin(){$('login').classList.remove('hidden');$('app').classList.add('hidden');document.title='Raízes | Gestão simples da agricultura familiar';$('farmerName').focus()}
+function greeting(){const h=new Date().getHours();return h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
+function enterApp(){
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');
+  $('sideName').textContent=profile.name||'Agricultor';$('sideFarm').textContent=profile.farm||'Minha propriedade';
+  $('avatar').textContent=(profile.name||'A').charAt(0).toUpperCase();
+  $('welcomeTitle').textContent=greeting()+', '+(profile.name||'agricultor').split(' ')[0]+'!';
+  $('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  render();setPage('dashboard',true);
+}
+function setLoginMode(mode){
+  loginMode=mode;const isLogin=mode==='login';showLoginError('');
+  $('loginTitle').textContent=isLogin?'Que bom ter você de volta.':'Bem-vindo à sua colheita.';
+  $('loginSub').textContent=isLogin?'Entre para continuar acompanhando sua propriedade.':'Acompanhe o valor do que você produz e cuide da sua propriedade em um só lugar.';
+  $('farmField').classList.toggle('hidden',isLogin);$('farmName').required=!isLogin;
+  $('passLabel').innerHTML=(isLogin?'Sua senha':'Crie uma senha')+' <span class="req" aria-hidden="true">*</span>';
+  $('password').autocomplete=isLogin?'current-password':'new-password';
+  $('loginBtn').innerHTML=(isLogin?'Entrar na minha conta':'Criar minha conta')+' <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>';
+  $('loginSwitch').innerHTML=isLogin?'Novo por aqui? <button type="button" class="link-btn" id="swBtn">Criar minha conta</button>':'Já tem cadastro? <button type="button" class="link-btn" id="swBtn">Entrar</button>';
+  $('swBtn').onclick=()=>setLoginMode(isLogin?'register':'login');
+}
+async function importLegacy(){
+  try{
+    if(localStorage.getItem('raizes_legacy_imported_'+profile.id))return;
+    const legacy=(JSON.parse(localStorage.getItem(storageKey)||'{}').records)||[];
+    if(!legacy.length||records.length)return;
+    const r=await api('POST','/api/import',{records:legacy});
+    localStorage.setItem('raizes_legacy_imported_'+profile.id,'1');
+    await loadRecords();
+    if(r.importados)toast(r.importados+' registro(s) que estavam salvos neste navegador foram enviados ao banco de dados.');
+  }catch(e){}
+}
+async function afterAuth(user){profile=user;await loadRecords();await importLegacy();enterApp()}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();showLoginError('');
+  const name=$('farmerName').value.trim(),pass=$('password').value,farm=$('farmName').value.trim();
+  if(!name){showLoginError('Informe o seu nome.');$('farmerName').focus();return}
+  if(loginMode==='register'&&!farm){showLoginError('Informe o nome da propriedade.');$('farmName').focus();return}
+  if(pass.length<4){showLoginError('A senha precisa ter pelo menos 4 caracteres.');$('password').focus();return}
+  const btn=$('loginBtn');btn.disabled=true;
+  try{
+    const d=loginMode==='login'?await api('POST','/api/login',{name,password:pass}):await api('POST','/api/register',{name,farm,password:pass});
+    $('password').value='';await afterAuth(d.user);
+  }catch(err){showLoginError(err.message)}finally{btn.disabled=false}
+});
+$('showPass').addEventListener('change',e=>{$('password').type=e.target.checked?'text':'password'});
+async function doLogout(){try{await api('POST','/api/logout',{})}catch(e){}records=[];profile={};$('loginForm').reset();$('password').type='password';showLogin();setLoginMode('login')}
+$('logout').onclick=doLogout;$('logoutMobile').onclick=doLogout;
+
+const TITLES={dashboard:'Visão geral',production:'Minha produção',movements:'Movimentações',history:'Histórico'};
+function setPage(page,silent){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
+  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('pageTitle').textContent=TITLES[page];document.title=TITLES[page]+' | Raízes';
+  window.scrollTo(0,0);
+  if(!silent){$('pageTitle').focus({preventScroll:true})}
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page!=='production')cancelEdit(true);setPage(b.dataset.page)}));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.goto)));
+$('quickAdd').onclick=()=>setPage('production');
+
+function filtered(){const now=new Date();return records.filter(r=>{const d=new Date(r.date+'T12:00:00'),diff=(now-d)/86400000;
+  if(period==='week')return diff>=0&&diff<7;if(period==='half')return diff>=0&&diff<15;
+  if(period==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();return true})}
+document.querySelectorAll('#periods button').forEach(b=>b.onclick=()=>{period=b.dataset.period;document.querySelectorAll('#periods button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+
+function render(){
+  const all=records,kg=total(all,r=>r.qty),cost=total(all,r=>r.cost),market=total(all,r=>r.qty*r.price),saved=market-cost;
+  $('mKg').textContent=kgFmt(kg)+' kg';$('mMarket').textContent=money(market);$('mCost').textContent=money(cost);$('mSaved').textContent=money(saved);
+  $('ownValue').textContent=money(cost);$('marketValue').textContent=money(market);
+  const mx=Math.max(cost,market,1);$('barOwn').style.width=(cost/mx*100)+'%';$('barMarket').style.width=(market/mx*100)+'%';
+  const f=filtered();drawBars(f);drawDonut(f);
+  const sorted=[...all].sort((a,b)=>b.date.localeCompare(a.date));
+  const recent=sorted.slice(0,5);
+  $('recentRows').innerHTML=recent.map(r=>`<tr><td><strong>${esc(r.food)}</strong></td><td class="num">${kgFmt(r.qty)} kg</td><td class="num">${money(r.cost)}</td><td>${badge(r.destination)}</td><td>${fmtDate(r.date)}</td></tr>`).join('');
+  $('recentEmpty').style.display=recent.length?'none':'block';
+  const term=($('historySearch').value||'').trim().toLocaleLowerCase('pt-BR'),dest=$('historyDestination').value||'';
+  const shown=sorted.filter(r=>(!term||r.food.toLocaleLowerCase('pt-BR').includes(term))&&(!dest||r.destination===dest));
+  $('historyRows').innerHTML=shown.map(r=>`<tr><td><strong>${esc(r.food)}</strong></td><td class="num">${kgFmt(r.qty)} kg</td><td class="num">${money(r.cost)}</td><td class="num">${money(r.price)}</td><td class="num">${money(r.qty*r.price)}</td><td>${badge(r.destination)}</td><td>${fmtDate(r.date)}</td><td><div class="actions" style="flex-wrap:nowrap"><button class="btn btn-outline btn-sm" type="button" data-edit="${esc(r.id)}" aria-label="Editar ${esc(r.food)}"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>Editar</button><button class="btn btn-danger btn-sm" type="button" data-del="${esc(r.id)}" aria-label="Excluir ${esc(r.food)}"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>Excluir</button></div></td></tr>`).join('');
+  $('historyEmpty').style.display=shown.length?'none':'block';
+  $('historyCount').textContent=all.length?`Exibindo ${shown.length} de ${all.length} registro(s).`:'';
+  $('movementRows').innerHTML=sorted.map(r=>`<tr><td><strong>${esc(r.food)}</strong></td><td class="num">${kgFmt(r.qty)} kg</td><td>${badge(r.destination)}</td><td class="num">${money(r.received)}</td><td>${fmtDate(r.date)}</td></tr>`).join('');
+  $('movementEmpty').style.display=all.length?'none':'block';
+  const icons=['#i-tag','#i-swap','#i-sprout','#i-basket'];
+  $('movementMetrics').innerHTML=TYPES.map((t,i)=>{const a=all.filter(r=>r.destination===t);return `<div class="card metric" role="listitem"><div class="metric-top"><span class="metric-icon" aria-hidden="true"><svg class="ico"><use href="${icons[i]}"/></svg></span><span class="metric-label">${t}</span></div><div class="metric-value">${kgFmt(total(a,r=>r.qty))} kg</div><div class="metric-help">${a.length} registro(s) · ${money(total(a,r=>r.received))} recebido</div></div>`}).join('');
+}
+const short=v=>v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':Math.round(v).toLocaleString('pt-BR');
+function drawBars(arr){
+  const vals=TYPES.map(t=>total(arr.filter(r=>r.destination===t),r=>t==='Venda'?r.received:r.qty*r.price));
+  const max=Math.max(10,...vals);let svg='';
+  [0,.5,1].forEach(p=>{const y=170-p*125;svg+=`<line class="${p?'grid-line':'base'}" x1="20" x2="580" y1="${y}" y2="${y}" stroke-width="${p?1:1.5}"${p?' stroke-dasharray="3 5"':''}/>`});
+  vals.forEach((v,i)=>{const w=84,x=45+i*140,h=125*v/max,y=170-h;
+    svg+=`<rect class="bar${i}" x="${x}" y="${y}" width="${w}" height="${Math.max(3,h)}" rx="9"/><text x="${x+w/2}" y="${Math.max(18,y-9)}" text-anchor="middle" font-size="16" font-weight="700">${v?'R$ '+short(v):'—'}</text><text x="${x+w/2}" y="199" text-anchor="middle" font-size="15" font-weight="600">${TYPES[i]}</text>`});
+  $('barChart').innerHTML=svg;
+  $('barChartSummary').textContent='Resumo das movimentações no período: '+TYPES.map((t,i)=>t+', '+money(vals[i])).join('; ')+'.';
+}
+function drawDonut(arr){
+  const vals=TYPES.map(t=>total(arr.filter(r=>r.destination===t),r=>r.qty)),sum=vals.reduce((a,b)=>a+b,0);
+  let off=0,segs='';
+  if(sum){vals.forEach((v,i)=>{const p=v/sum*100;if(p>0){segs+=`<circle class="seg${i}" cx="21" cy="21" r="15.9155" stroke-dasharray="${Math.max(p-.6,.1)} ${100-Math.max(p-.6,.1)}" stroke-dashoffset="${-off}" fill="none"/>`}off+=p})}
+  $('donutSegs').innerHTML=segs;$('donutTotal').textContent=kgFmt(sum);
+  $('donutLegend').innerHTML=TYPES.map((t,i)=>`<span><i class="sw s${i}"></i>${t}<b>${sum?Math.round(vals[i]/sum*100):0}%</b></span>`).join('');
+  $('donutSummary').textContent=sum?'Destino da produção por quantidade, total de '+kgFmt(sum)+' kg: '+TYPES.map((t,i)=>t+' '+Math.round(vals[i]/sum*100)+' por cento').join('; ')+'.':'Ainda não há produção registrada no período.';
+}
+
+function confirmDialog(title,msg,yes){return new Promise(res=>{const d=$('confirmDlg');$('confirmTitle').textContent=title;$('confirmMsg').textContent=msg;$('confirmYes').textContent=yes||'Sim';
+  const done=v=>{d.close();res(v)};$('confirmYes').onclick=()=>done(true);$('confirmNo').onclick=()=>done(false);d.oncancel=()=>res(false);d.showModal()})}
+$('historyRows').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');
+  if(ed)editRecord(ed.dataset.edit);
+  if(del){const r=records.find(x=>String(x.id)===del.dataset.del);if(!r)return;
+    if(await confirmDialog('Excluir registro?','Você vai excluir "'+r.food+'" de '+fmtDate(r.date)+'. Esta ação não pode ser desfeita.','Sim, excluir')){
+      try{await api('DELETE','/api/records/'+encodeURIComponent(r.id));await loadRecords();render();toast('Registro excluído.');$('historySearch').focus()}catch(err){handleApiError(err)}}}
+});
+function editRecord(id){
+  const r=records.find(x=>String(x.id)===String(id));if(!r)return;editingId=String(id);
+  $('food').value=r.food;$('qty').value=r.qty;$('cost').value=r.cost;$('price').value=r.price;$('prodDate').value=r.date;$('destination').value=r.destination;$('received').value=r.received??'';$('notes').value=r.notes||'';
+  $('saveRecordBtn').textContent='Atualizar registro';$('formTitle').textContent='Editar registro';$('editBanner').classList.remove('hidden');
+  preview();setPage('production',true);$('pageTitle').textContent='Editar registro';$('food').focus();
+}
+function cancelEdit(silent){editingId=null;$('saveRecordBtn').textContent='Salvar registro';$('formTitle').textContent='Registrar produção';$('editBanner').classList.add('hidden');if(!silent){$('recordForm').reset();$('prodDate').value=today();resetPreview()}}
+$('cancelEdit').onclick=()=>{cancelEdit();$('food').focus()};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const resetPreview=()=>{$('calcPreview').textContent='Preencha quantidade e preço de mercado para visualizar a comparação.'};
+$('recordForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const body={food:$('food').value.trim(),qty:Number($('qty').value),cost:Number($('cost').value),price:Number($('price').value),date:$('prodDate').value,destination:$('destination').value,received:Number($('received').value||0),notes:$('notes').value};
+  const btn=$('saveRecordBtn');btn.disabled=true;
+  try{
+    if(editingId)await api('PUT','/api/records/'+encodeURIComponent(editingId),body);else await api('POST','/api/records',body);
+    await loadRecords();cancelEdit(true);e.target.reset();$('prodDate').value=today();resetPreview();render();setPage('dashboard');toast('Registro salvo com sucesso.');
+  }catch(err){handleApiError(err)}finally{btn.disabled=false}
+});
+function preview(){const q=Number($('qty').value),p=Number($('price').value),c=Number($('cost').value);
+  if(q&&p>=0){const m=q*p,d=m-c;$('calcPreview').innerHTML=`No mercado, essa quantidade custaria <strong>${money(m)}</strong>. Produzir custou <strong>${money(c)}</strong>. ${d>=0?'Você economizou':'Diferença'}: <strong>${money(d)}</strong>.`}}
+['qty','price','cost'].forEach(id=>$(id).addEventListener('input',preview));
+$('recordForm').addEventListener('reset',()=>{setTimeout(()=>{resetPreview();$('prodDate').value=today()},0)});
+$('prodDate').value=today();
+
+$('historySearch').addEventListener('input',render);$('historyDestination').addEventListener('change',render);
+$('clearHistoryFilters').onclick=()=>{$('historySearch').value='';$('historyDestination').value='';render();$('historySearch').focus()};
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('exportCsv').onclick=()=>{if(!records.length){toast('Ainda não há registros para exportar.');return}
+  const rows=[['Alimento','Quantidade','Custo (R$)','Preço mercado (R$)','Valor mercado (R$)','Destino','Valor recebido (R$)','Data','Observação'],...records.map(r=>[r.food,r.qty,r.cost,r.price,r.qty*r.price,r.destination,r.received,r.date,r.notes||''])];
+  download(new Blob(['﻿'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv;charset=utf-8;'}),'raizes-historico-producao.csv');toast('Arquivo CSV preparado.')};
+$('exportJson').onclick=()=>{download(new Blob([JSON.stringify({profile:{name:profile.name,farm:profile.farm},records},null,2)],{type:'application/json'}),'raizes-backup.json');toast('Backup preparado para salvar.')};
+
+const DEFAULTS={size:100,theme:'auto',font:false,spacing:false,links:false,ruler:false,cursor:false,motion:false,gray:false};
+let prefs=Object.assign({},DEFAULTS);
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(a11yKey)||'null');if(p)prefs=Object.assign({},DEFAULTS,p);
+  else{const old=JSON.parse(localStorage.getItem('raizes_a11y')||'null');if(old){prefs.size=old.large?118:100;prefs.theme=old.contrast?'contrast':'auto'}}}catch(e){}}
+function savePrefs(){try{localStorage.setItem(a11yKey,JSON.stringify(prefs))}catch(e){}}
+const mqDark=matchMedia('(prefers-color-scheme: dark)'),mqContrast=matchMedia('(prefers-contrast: more)');
+function resolveTheme(){return prefs.theme!=='auto'?prefs.theme:(mqContrast.matches?'contrast':(mqDark.matches?'dark':'light'))}
+function applyPrefs(){
+  const h=document.documentElement;
+  h.setAttribute('data-theme',resolveTheme());h.style.fontSize=prefs.size+'%';
+  h.classList.toggle('pref-font',prefs.font);h.classList.toggle('pref-spacing',prefs.spacing);h.classList.toggle('pref-links',prefs.links);
+  h.classList.toggle('pref-cursor',prefs.cursor);h.classList.toggle('pref-motion',prefs.motion);h.classList.toggle('pref-gray',prefs.gray);
+  $('ruler').classList.toggle('hidden',!prefs.ruler);
+  document.querySelector('meta[name=theme-color]').content=({dark:'#0a120d',contrast:'#000000',light:'#16382a'})[resolveTheme()];
+  document.querySelectorAll('input[name=size]').forEach(i=>i.checked=Number(i.value)===Number(prefs.size));
+  document.querySelectorAll('input[name=theme]').forEach(i=>i.checked=i.value===prefs.theme);
+  document.querySelectorAll('input[data-pref]').forEach(i=>i.checked=!!prefs[i.dataset.pref]);
+}
+document.querySelectorAll('input[name=size]').forEach(i=>i.addEventListener('change',()=>{prefs.size=Number(i.value);savePrefs();applyPrefs()}));
+document.querySelectorAll('input[name=theme]').forEach(i=>i.addEventListener('change',()=>{prefs.theme=i.value;savePrefs();applyPrefs()}));
+document.querySelectorAll('input[data-pref]').forEach(i=>i.addEventListener('change',()=>{prefs[i.dataset.pref]=i.checked;savePrefs();applyPrefs()}));
+mqDark.addEventListener&&mqDark.addEventListener('change',applyPrefs);mqContrast.addEventListener&&mqContrast.addEventListener('change',applyPrefs);
+$('a11yReset').onclick=()=>{prefs=Object.assign({},DEFAULTS);savePrefs();applyPrefs();stopReading();toast('Opções de acessibilidade restauradas.')};
+
+const dlg=$('a11yDlg');
+function openA11y(){if(!dlg.open)dlg.showModal()}
+$('a11yOpen').onclick=openA11y;$('a11yClose').onclick=()=>dlg.close();$('a11yDone').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',stopReading);
+$('skipA11y').addEventListener('click',e=>{e.preventDefault();openA11y()});
+$('skipMain').addEventListener('click',e=>{e.preventDefault();const t=$('app').classList.contains('hidden')?$('loginMain'):$('pageTitle');t.setAttribute('tabindex','-1');t.focus()});
+document.addEventListener('keydown',e=>{if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.key.toLowerCase()==='a'){e.preventDefault();dlg.open?dlg.close():openA11y()}});
+
+(function(){const r=$('ruler');const move=y=>{r.style.top=Math.max(0,y-r.offsetHeight/2)+'px'};
+  document.addEventListener('mousemove',e=>{if(prefs.ruler)move(e.clientY)});
+  document.addEventListener('focusin',e=>{if(prefs.ruler&&e.target.getBoundingClientRect){const b=e.target.getBoundingClientRect();move(b.top+b.height/2)}});
+  document.addEventListener('touchmove',e=>{if(prefs.ruler&&e.touches[0])move(e.touches[0].clientY)},{passive:true})})();
+
+const synth=window.speechSynthesis;let reading=false;
+if(!synth||!window.SpeechSynthesisUtterance)$('voiceGroup').classList.add('hidden');
+function pickVoice(){const v=synth.getVoices();return v.find(x=>/pt-BR/i.test(x.lang))||v.find(x=>/^pt/i.test(x.lang))||null}
+function speak(text){
+  if(!synth)return;stopReading(true);
+  text=text.replace(/\s+/g,' ').trim();if(!text){$('speakStatus').textContent='Não há texto para ler.';return}
+  const chunks=text.match(/[^.!?;:]+[.!?;:]?\s*/g)||[text],parts=[];let cur='';
+  chunks.forEach(c=>{if((cur+c).length>180){if(cur)parts.push(cur);cur=c}else cur+=c});if(cur)parts.push(cur);
+  reading=true;$('speakStatus').textContent='Lendo em voz alta…';
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=.95;const v=pickVoice();if(v)u.voice=v;
+    if(i===parts.length-1)u.onend=()=>{reading=false;$('speakStatus').textContent='Leitura concluída.'};
+    u.onerror=ev=>{if(ev.error!=='canceled'&&ev.error!=='interrupted'){reading=false;$('speakStatus').textContent='Não foi possível ler em voz alta neste aparelho.'}};
+    synth.speak(u)});
+}
+function stopReading(quiet){if(!synth)return;if(synth.speaking||synth.pending)synth.cancel();if(reading&&quiet!==true)$('speakStatus').textContent='Leitura interrompida.';reading=false}
+let lastSel='';document.addEventListener('selectionchange',()=>{const s=String(getSelection()||'').trim();if(s)lastSel=s});
+$('readPage').onclick=()=>{
+  const root=$('app').classList.contains('hidden')?$('loginMain'):document.querySelector('.page.active');
+  const title=$('app').classList.contains('hidden')?'':$('pageTitle').textContent+'. ';
+  speak(title+root.innerText.replace(/\n+/g,'. '))};
+$('readSel').onclick=()=>{if(lastSel)speak(lastSel);else $('speakStatus').textContent='Selecione um trecho de texto na página e toque em "Ler seleção".'};
+$('readStop').onclick=()=>stopReading();
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=()=>{};
+
+loadPrefs();applyPrefs();
+(async function start(){
+  try{
+    const me=await api('GET','/api/me');
+    if(me.user){await afterAuth(me.user);return}
+    setLoginMode(me.temUsuarios?'login':'register');
+  }catch(err){setLoginMode('login');showLoginError(err.message)}
+})();
+</script>
+</body>
+</html>
