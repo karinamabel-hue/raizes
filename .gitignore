@@ -1,0 +1,15 @@
+# Banco de dados com contas e registros reais: NUNCA suba para o GitHub
+banco_de_dados/*.db
+banco_de_dados/*.db-wal
+banco_de_dados/*.db-shm
+banco_de_dados/*.sqlite*
+
+# Backups exportados pelo site
+raizes-backup*.json
+raizes-historico*.csv
+
+# Python e editor
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store

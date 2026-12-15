@@ -1,0 +1,40 @@
+RAÍZES — GESTÃO DA AGRICULTURA FAMILIAR (sistema completo com banco de dados)
+
+O QUE É
+Site + servidor + banco de dados SQL (SQLite) integrados. Os registros ficam gravados
+no arquivo banco_de_dados/raizes.db, e cada pessoa entra com seu nome e senha
+(a senha é guardada criptografada).
+
+COMO USAR
+1. Instale o Python 3.8 ou mais novo (python.org), se ainda não tiver. Não precisa instalar mais nada.
+2. Extraia a pasta do ZIP.
+3. Inicie:
+   - Windows: dois cliques em  iniciar.bat
+   - Linux/Mac: no terminal,  ./iniciar.sh   (ou: python3 servidor.py --abrir)
+4. O navegador abre em http://localhost:8000. Para encerrar, feche a janela preta/terminal.
+
+Na primeira vez, clique em "Criar minha conta". Depois é só entrar.
+Se você já usava a versão antiga (dados salvos no navegador), os registros dela são enviados
+ao banco automaticamente na primeira vez que você entrar neste mesmo navegador.
+
+OUTRAS OPÇÕES
+- Outra porta:             python3 servidor.py --porta 9000
+- Acessar de outros aparelhos da mesma rede (celular, por exemplo):
+                           python3 servidor.py --host 0.0.0.0   e abrir http://IP-DO-COMPUTADOR:8000
+  (a conexão não é criptografada: use só em rede de confiança)
+- Publicar na internet: use um servidor com HTTPS na frente (ex.: Caddy ou Nginx como proxy).
+
+BACKUP
+- Cópia do banco inteiro: copie o arquivo banco_de_dados/raizes.db (com o servidor parado).
+- No site, "Fazer backup" (JSON) e "Exportar CSV" no Histórico.
+- Importar um backup JSON para o banco:
+  python3 banco_de_dados/importar_backup.py raizes-backup.json --senha SENHA
+
+ESTRUTURA
+  servidor.py            servidor e API (login, registros)
+  public/                o site (index.html e imagens)
+  banco_de_dados/        schema.sql (tabelas), consultas.sql (exemplos), seed_exemplo.sql, importar_backup.py, raizes.db (criado ao iniciar)
+
+ACESSIBILIDADE
+Botão "Acessibilidade" (ou Alt + A): tamanho do texto, temas claro/escuro/alto contraste,
+tons de cinza, fonte facilitada, espaçamento, régua de leitura, cursor grande, leitura em voz alta.
